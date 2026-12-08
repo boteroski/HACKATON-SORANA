@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sello</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#0f1115;color:#eef;max-width:640px;margin:0 auto;padding:16px}
+h1{margin:0}p.s{color:#9aa}
+section,li{background:#191d25;border:1px solid #2a303c;border-radius:12px;padding:14px;margin:12px 0;list-style:none}
+ul{padding:0}input,button{font:inherit;border-radius:8px;border:1px solid #394152;padding:10px;background:#11141a;color:#eef}
+input[type=text]{width:100%;box-sizing:border-box}input[type=range]{width:100%}
+button{background:#7c5cff;border:0;cursor:pointer;margin:4px 4px 0 0}button:disabled{opacity:.5}
+a{color:#9f8bff}#msg{min-height:24px;color:#ffd479;overflow-wrap:anywhere}#score{font-size:28px}#explain div{margin:6px 0}input[type=range]{margin:0}
+</style></head><body>
+<h1>Sello</h1>
+<p class="s">Seal your forecast on Solana before the outcome. Build a track record you can't quietly edit. Devnet only, no money, no betting.</p>
+<button id="connect">Connect wallet</button> <span id="who"></span>
+<div id="msg" role="status"></div>
+<section id="form" hidden>
+<label>What do you think will happen?<input type="text" id="q" maxlength="140" placeholder="It will rain in Bogota today"></label>
+<p><label>Why? Your main reason (sealed with the forecast)<input type="text" id="why" maxlength="160"></label></p>
+<p><label>Your confidence: <b id="pv">70</b>%<input type="range" id="p" min="1" max="99" value="70"></label></p>
+<p><label>Resolves on <input type="date" id="d"></label></p>
+<button id="seal">Seal on Solana</button>
+</section>
+<section id="board" hidden><div id="score"></div><div id="explain"></div><a id="share">Public link to this track record</a></section>
+<ul id="list"></ul>
+<script src="solana-web3.min.js"></script>
+<script src="app.js"></script>
+</body></html>
